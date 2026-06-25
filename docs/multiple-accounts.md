@@ -30,45 +30,45 @@ non-interactively.
 Here's an example usage. First, we can see that I have a single account `wilmartin_microsoft` logged in, and
 `auth status` reports that this is the active account:
 
-```
+```ansi
 ➜ gh auth status
-github.com
-  ✓ Logged in to github.com account wilmartin_microsoft (keyring)
-  - Active account: true
-  - Git operations protocol: https
-  - Token: gho_************************************
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+[0;1;39mgithub.com[0m
+  [0;32m✓[0m Logged in to github.com account [0;1;39mwilmartin_microsoft[0m (keyring)
+  - Active account: [0;1;39mtrue[0m
+  - Git operations protocol: [0;1;39mhttps[0m
+  - Token: [0;1;39mgho_************************************[0m
+  - Token scopes: [0;1;39m'gist', 'read:org', 'repo', 'workflow'[0m
 ```
 
 Running `auth login` and proceeding through the browser based OAuth flow as `williammartin`, we can see that
 `auth status` now reports two accounts under `github.com`, and our new account is now marked as active.
 
-```
+```ansi
 ➜ gh auth login
-? What account do you want to log into? GitHub.com
-? What is your preferred protocol for Git operations on this host? HTTPS
-? How would you like to authenticate GitHub CLI? Login with a web browser
+[0;32m?[0m What account do you want to log into? [0;36mGitHub.com[0m
+[0;32m?[0m What is your preferred protocol for Git operations on this host? [0;36mHTTPS[0m
+[0;32m?[0m How would you like to authenticate GitHub CLI? [0;36mLogin with a web browser[0m
 
-! First copy your one-time code: A1F4-3B3C
+[0;33m![0m First copy your one-time code: [0;1;39mA1F4-3B3C[0m
 Press Enter to open github.com in your browser...
-✓ Authentication complete.
+[0;32m✓[0m Authentication complete.
 - gh config set -h github.com git_protocol https
-✓ Configured git protocol
-✓ Logged in as williammartin
+[0;32m✓[0m Configured git protocol
+[0;32m✓[0m Logged in as [0;1;39mwilliammartin[0m
 
 ➜ gh auth status
-github.com
-  ✓ Logged in to github.com account williammartin (keyring)
-  - Active account: true
-  - Git operations protocol: https
-  - Token: gho_************************************
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+[0;1;39mgithub.com[0m
+  [0;32m✓[0m Logged in to github.com account [0;1;39mwilliammartin[0m (keyring)
+  - Active account: [0;1;39mtrue[0m
+  - Git operations protocol: [0;1;39mhttps[0m
+  - Token: [0;1;39mgho_************************************[0m
+  - Token scopes: [0;1;39m'gist', 'read:org', 'repo', 'workflow'[0m
 
-  ✓ Logged in to github.com account wilmartin_microsoft (keyring)
-  - Active account: false
-  - Git operations protocol: https
-  - Token: gho_************************************
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+  [0;32m✓[0m Logged in to github.com account [0;1;39mwilmartin_microsoft[0m (keyring)
+  - Active account: [0;1;39mfalse[0m
+  - Git operations protocol: [0;1;39mhttps[0m
+  - Token: [0;1;39mgho_************************************[0m
+  - Token scopes: [0;1;39m'gist', 'read:org', 'repo', 'workflow'[0m
 ```
 
 Fetching our username from the API shows that our active token correctly corresponds to `williammartin`:
@@ -81,9 +81,9 @@ Fetching our username from the API shows that our active token correctly corresp
 Now we can easily switch accounts using `gh auth switch`, and hitting the API shows that the active token has been
 changed:
 
-```
+```ansi
 ➜ gh auth switch
-✓ Switched active account for github.com to wilmartin_microsoft
+[0;32m✓[0m Switched active account for github.com to [0;1;39mwilmartin_microsoft[0m
 
 ➜ gh api /user | jq .login
 "wilmartin_microsoft"
@@ -100,11 +100,11 @@ solutions):
 Finally, running `gh auth logout` presents a prompt when there are multiple choices for logout, and switches account
 if there are any remaining logged into the host:
 
-```
+```ansi
 ➜ gh auth logout
-? What account do you want to log out of? wilmartin_microsoft (github.com)
-✓ Logged out of github.com account wilmartin_microsoft
-✓ Switched active account for github.com to williammartin
+[0;32m?[0m What account do you want to log out of? [0;36mwilmartin_microsoft (github.com)[0m
+[0;32m✓[0m Logged out of github.com account [0;1;39mwilmartin_microsoft[0m
+[0;32m✓[0m Switched active account for github.com to [0;1;39mwilliammartin[0m
 ```
 
 ## What is out of scope for this release?
@@ -159,38 +159,36 @@ with `auth refresh`. This command allows for a token to be updated with addition
 in the following example we add the `read:project` scope to the scopes for our currently active user `williammartin`,
 and proceed through the OAuth browser flow as `williammartin`:
 
-```
+```ansi
 ➜ gh auth refresh -s read:project
-? What account do you want to refresh auth for? github.com
+[0;32m?[0m What account do you want to refresh auth for? [0;36mgithub.com[0m
 
-! First copy your one-time code: E79E-5FA2
+[0;33m![0m First copy your one-time code: [0;1;39mE79E-5FA2[0m
 Press Enter to open github.com in your browser...
-✓ Authentication complete.
+[0;32m✓[0m Authentication complete.
 
 ➜ gh auth status
-github.com
-  ✓ Logged in to github.com account williammartin (keyring)
-  - Active account: true
-  - Git operations protocol: https
-  - Token: gho_************************************
-  - Token scopes: 'gist', 'read:org', 'read:project', 'repo', 'workflow'
+[0;1;39mgithub.com[0m
+  [0;32m✓[0m Logged in to github.com account [0;1;39mwilliammartin[0m (keyring)
+  - Active account: [0;1;39mtrue[0m
+  - Git operations protocol: [0;1;39mhttps[0m
+  - Token: [0;1;39mgho_************************************[0m
+  - Token scopes: [0;1;39m'gist', 'read:org', 'read:project', 'repo', 'workflow'[0m
 
-  ✓ Logged in to github.com account wilmartin_microsoft (keyring)
-
-  ✓ Logged in to github.com account wilmartin_microsoft (keyring)
-  - Active account: false
-  - Git operations protocol: https
-  - Token: gho_************************************
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+  [0;32m✓[0m Logged in to github.com account [0;1;39mwilmartin_microsoft[0m (keyring)
+  - Active account: [0;1;39mfalse[0m
+  - Git operations protocol: [0;1;39mhttps[0m
+  - Token: [0;1;39mgho_************************************[0m
+  - Token scopes: [0;1;39m'gist', 'read:org', 'repo', 'workflow'[0m
 ```
 
 However, what happens if I try to remove the `workflow` scope from my active user `williammartin` but proceed through
 the OAuth browser flow as `wilmartin_microsoft`?
 
-```
+```ansi
 ➜ gh auth refresh -r workflow
 
-! First copy your one-time code: EEA3-091C
+[0;33m![0m First copy your one-time code: [0;1;39mEEA3-091C[0m
 Press Enter to open github.com in your browser...
 error refreshing credentials for williammartin, received credentials for wilmartin_microsoft, did you use the correct account in the browser?
 ```

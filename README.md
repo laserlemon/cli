@@ -85,14 +85,14 @@ There are two common ways to verify a downloaded release, depending on whether `
 
 - **Option 1: Using `gh` if already installed:**
 
-  ```shell
+  ```ansi
   $ gh at verify -R cli/cli gh_2.62.0_macOS_arm64.zip
   Loaded digest sha256:fdb77f31b8a6dd23c3fd858758d692a45f7fc76383e37d475bdcae038df92afc for file://gh_2.62.0_macOS_arm64.zip
   Loaded 1 attestation from GitHub API
-  ✓ Verification succeeded!
+  [0;32m✓ Verification succeeded![0m
 
   sha256:fdb77f31b8a6dd23c3fd858758d692a45f7fc76383e37d475bdcae038df92afc was attested by:
-  REPO     PREDICATE_TYPE                  WORKFLOW
+  [0;2;4;37mREPO     PREDICATE_TYPE                  WORKFLOW[0m
   cli/cli  https://slsa.dev/provenance/v1  .github/workflows/deployment.yml@refs/heads/trunk
   ```
 
